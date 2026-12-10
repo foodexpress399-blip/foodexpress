@@ -1,0 +1,6 @@
+{
+  "name": "Food Express",
+  "description": "Complete multi-portal food delivery ecosystem with Customer PWA, Restaurant Partner Dashboard, Delivery Rider App, Super Admin Console, Customer Support Desk, Google Maps tracking, and Gemini AI Food Concierge.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

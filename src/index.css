@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --fe-bg-main: #FFFFFF;
+  --fe-bg-secondary: #F5F5F5;
+  --fe-bg-card: #FFFFFF;
+  --fe-bg-input: #FFFFFF;
+  --fe-text-main: #171717;
+  --fe-text-muted: #666666;
+  --fe-border: #E5E5E5;
+  --fe-brand: #E21B70;
+  color-scheme: light;
+}
+
+html.dark {
+  --fe-bg-main: #000000;
+  --fe-bg-secondary: #0B0B0B;
+  --fe-bg-card: #171717;
+  --fe-bg-input: #202020;
+  --fe-text-main: #FFFFFF;
+  --fe-text-muted: #B3B3B3;
+  --fe-border: #303030;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--fe-bg-main);
+    color: var(--fe-text-main);
+  }
+
+  body {
+    background-color: var(--fe-bg-main);
+    color: var(--fe-text-main);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Light Mode palette alignment (#FFFFFF / #F5F5F5 / #FFFFFF / #171717 / #666666) */
+html:not(.dark) .bg-\[\#FAFAFA\] {
+  background-color: #FFFFFF;
+}
+html:not(.dark) .bg-zinc-50 {
+  background-color: #F5F5F5;
+}
+html:not(.dark) .text-zinc-900 {
+  color: #171717;
+}
+html:not(.dark) .text-zinc-500,
+html:not(.dark) .text-zinc-600 {
+  color: #666666;
+}
+html:not(.dark) .border-zinc-200,
+html:not(.dark) .border-zinc-200\/80 {
+  border-color: #E5E5E5;
+}
+
+/* Dark Mode palette alignment across all portals, modals, drawers, and forms:
+   Main: #000000 | Secondary: #0B0B0B | Card: #171717 | Input: #202020 | Text: #FFFFFF | Secondary Text: #B3B3B3 | Borders: #303030 */
+html.dark .bg-\[\#FAFAFA\] {
+  background-color: #000000 !important;
+}
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: #171717 !important;
+}
+html.dark .bg-zinc-50,
+html.dark .bg-zinc-100 {
+  background-color: #0B0B0B !important;
+}
+html.dark .bg-zinc-200 {
+  background-color: #202020 !important;
+}
+html.dark .hover\:bg-zinc-50:hover,
+html.dark .hover\:bg-zinc-100:hover,
+html.dark .hover\:bg-zinc-200:hover {
+  background-color: #242424 !important;
+}
+html.dark .text-zinc-900,
+html.dark .text-zinc-800 {
+  color: #FFFFFF !important;
+}
+html.dark .text-zinc-700,
+html.dark .text-zinc-600 {
+  color: #D4D4D8 !important;
+}
+html.dark .text-zinc-500,
+html.dark .text-zinc-400 {
+  color: #B3B3B3 !important;
+}
+html.dark .border-zinc-100,
+html.dark .border-zinc-200,
+html.dark .border-zinc-200\/80,
+html.dark .border-zinc-300,
+html.dark .divide-zinc-100 > :not(:last-child),
+html.dark .divide-zinc-200 > :not(:last-child) {
+  border-color: #303030 !important;
+}
+html.dark .bg-rose-50 {
+  background-color: rgba(226, 27, 112, 0.14) !important;
+}
+html.dark .text-rose-800,
+html.dark .text-rose-700 {
+  color: #FDA4AF !important;
+}
+html.dark .border-rose-200 {
+  border-color: rgba(226, 27, 112, 0.4) !important;
+}
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+html.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+  color: #FCD34D !important;
+}
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #202020;
+  color: #FFFFFF;
+  border-color: #303030;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8A8A8A;
+}
+html.dark .bg-zinc-900 {
+  background-color: #262626 !important;
+  color: #FFFFFF !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
